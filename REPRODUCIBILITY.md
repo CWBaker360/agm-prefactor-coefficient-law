@@ -18,12 +18,14 @@ Required:
 ```text
 Python 3.10 or later
 mpmath
+sympy
 ```
 
 Install the dependency with:
 
 ```bash
-python -m pip install mpmath
+python -m pip install mpmath sympy
+sympy
 ```
 
 ## Reproduce the numerical tables
@@ -74,3 +76,5 @@ The computation reproduces the finite-index tables and checks implementation con
 ## Version 1.3
 
 Compile paper/agm_prefactor_v1_3.tex with three pdflatex passes. Run `python scripts/verify_agm_v1_3.py --out outputs/agm_v1_3_checks.csv`. The verifier compares 2000 and 3000 decimal digits and checks exact symbolic identities. Numerical agreement does not constitute interval certification. The release manifest records canonical Git payload bytes rather than platform-dependent working-copy line endings.
+
+The current verifier emits deterministic LF CSV bytes. Run `python scripts/check_table_rounding.py` for all 25 printed cells and `python scripts/release_manifest.py` for strict committed payload verification. The historical verifier is retained unchanged; its original table tolerance is not the strict rounding test.

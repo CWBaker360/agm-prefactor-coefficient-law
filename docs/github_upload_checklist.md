@@ -5,6 +5,6 @@
 - [x] Reproduce numerical verification on Windows.
 - [x] Compile revised manuscript.
 - [ ] Authenticate complete release archive.
-- [ ] Obtain independent reassessment.
+- [x] Obtain independent AI reassessment.
 - [ ] Publish GitHub release.
 - [ ] Publish new Zenodo version under the existing lineage.

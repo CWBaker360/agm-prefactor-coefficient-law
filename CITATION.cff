@@ -8,11 +8,10 @@ authors:
 version: v1.3
 repository-code: "https://github.com/CWBaker360/agm-prefactor-coefficient-law"
 abstract: >-
-  This paper studies an exact fitted correction coefficient for consecutive
-  lower Gauss-Legendre approximants. Using Brent's theta-function expansion,
-  it proves that alpha_(n+1)/alpha_n^2 tends to one half and identifies the
-  limit as a prefactor effect after cancellation of the doubly exponential
-  error scale.
+  Exact theta-function identities yield the second exponential AGM error
+  coefficient with uniform asymptotic remainder, the refined diagnostic
+  coefficient law with limit one half, and the numerator-channel asymptotic.
+  The reference-dependent diagnostics are not implementable acceleration rules.
 keywords:
   - Gauss-Legendre algorithm
   - arithmetic-geometric mean

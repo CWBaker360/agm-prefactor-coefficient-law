@@ -15,3 +15,5 @@ The default run also checks the rounded values printed in the paper and exits wi
 Run: `python scripts/verify_agm_v1_3.py --out outputs/agm_v1_3_checks.csv`
 
 Requires mpmath and sympy. Numerical agreement is not an interval certificate.
+
+Run `python scripts/check_table_rounding.py` for strict v1.3 table rounding and `python scripts/release_manifest.py` for committed integrity.

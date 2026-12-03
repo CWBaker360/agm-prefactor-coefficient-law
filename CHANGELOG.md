@@ -7,7 +7,9 @@
 - Resolved the remainder discrepancy in Brent arXiv v3.
 - Added exact symbolic checks and 2000/3000-digit precision-escalation evidence.
 - Preserved earlier manuscripts and DOI records.
-- Publication pending independent reassessment.
+- Academia Co-scientist reassessment accepted all three proofs and 25 printed cells; this is AI-assisted review, not human peer review.
+- Deterministic CSV bytes, strict table rounding and committed checksum verification added.
+- Publication pending author approval.
 
 ## GitHub v1.1 — 2026-10-24
 

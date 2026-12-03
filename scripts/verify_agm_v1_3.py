@@ -47,7 +47,7 @@ def main():
     assert a==b, 'Precision escalation mismatch'
     print('PASS: all 63 recorded numerical values agree at 50 significant digits (2000 vs 3000 dps)')
     with open(args.out,'w',newline='',encoding='utf-8') as f:
-        w=csv.writer(f); w.writerow(['n','epsilon','alpha','alpha_ratio','second_coefficient_relative_residual','epsilon_remainder_scaled','diagnostic_residual','diagnostic_remainder_scaled','beta_ratio','x_beta_ratio']); w.writerows(b)
+        w=csv.writer(f, lineterminator="\n"); w.writerow(['n','epsilon','alpha','alpha_ratio','second_coefficient_relative_residual','epsilon_remainder_scaled','diagnostic_residual','diagnostic_remainder_scaled','beta_ratio','x_beta_ratio']); w.writerows(b)
     for n in (1,3,6): print('n=%s diagnostic residual=%s; x*beta ratio=%s'%(n,b[n][6],b[n][9]))
     print('PASS: CSV written:',args.out)
 

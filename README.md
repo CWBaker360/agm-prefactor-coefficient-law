@@ -2,9 +2,7 @@
 
 **Author:** Wayne Baker  
 **Manuscript date:** June 30, 2026  
-**Revised Zenodo deposit:** September 22, 2026  
-**DOI:** [10.5281/zenodo.22896047](https://doi.org/10.5281/zenodo.22896047)  
-**Status:** Published preprint / source and reproducibility archive
+**Status:** v1.3 candidate; publication pending author approval. Earlier versions are published.
 
 This repository contains the paper, LaTeX source, and numerical verification script for:
 
@@ -17,9 +15,11 @@ This repository contains the paper, LaTeX source, and numerical verification scr
 - [LaTeX source](paper/agm_prefactor_v1_3.tex)
 - [Numerical evidence](outputs/agm_v1_3_checks.csv)
 
-Version 1.3 proves the second exponential coefficient, the refined diagnostic law and the numerator-channel asymptotic using exact theta-function identities. Independent reassessment is pending. Historical Zenodo deposits remain unchanged.
+Version 1.3 proves the second exponential coefficient, the refined diagnostic law and the numerator-channel asymptotic using exact theta-function identities. Academia Co-scientist reassessment recommended publication on mathematical grounds (AI-assisted review, not human peer review). Historical Zenodo deposits remain unchanged.
 
-## Earlier manuscript files and DOI
+## Earlier manuscript files and DOIs
+
+- **v1.2:** [10.5281/zenodo.23806605](https://doi.org/10.5281/zenodo.23806605), [PDF](paper/agm_prefactor_v1_2.pdf), [TeX](paper/agm_prefactor_v1_2.tex)
 
 - **Zenodo:** [10.5281/zenodo.22896047](https://doi.org/10.5281/zenodo.22896047)
 - [`paper/agm_prefactor_coefficient_law.pdf`](paper/agm_prefactor_coefficient_law.pdf)
@@ -99,27 +99,12 @@ Gauss-Legendre algorithm · arithmetic-geometric mean · operator coefficients �
 
 ## Repository structure
 
-```text
-.
-├── README.md
-├── CITATION.cff
-├── REPRODUCIBILITY.md
-├── LICENSE_NOTICE.md
-├── CHANGELOG.md
-├── SHA256SUMS.txt
-├── .gitignore
-├── paper/
-│   ├── agm_prefactor_coefficient_law.tex
-│   ├── agm_prefactor_coefficient_law.pdf
-│   └── README.md
-├── scripts/
-│   ├── verify_agm_coefficient_law.py
-│   └── README.md
-└── docs/
-    ├── abstract.md
-    ├── repository_description.md
-    └── github_upload_checklist.md
-```
+- `paper/`: historical manuscripts and v1.3 PDF/TeX.
+- `scripts/`: historical verifier, v1.3 verifier, rounding and integrity checks.
+- `outputs/`: canonical numerical ledger.
+- `docs/`: abstract and release documentation.
+- `.github/workflows/`: strict checksum audit and manifest preparation.
+- `SHA256SUMS.txt`: canonical committed payload manifest.
 
 ## Rights
 
