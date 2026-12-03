@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\title{A Prefactor Coefficient Law for the Gauss--Legendre AGM Algorithm\\\large A refined diagnostic asymptotic}
+\author{Wayne Baker\\\small Independent Researcher}
+\date{Original: June 30, 2026; v1.3 revision candidate: December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the lower Gauss--Legendre approximants $\pi_n$, define the reference-dependent diagnostic weight $\alpha_n=-(\pi_{n+1}-\pi)/(\pi_{n+1}-\pi_n)$. Using Brent's exact theta-function identities, we prove a second-exponential-order expansion of the lower-approximant error, with remainder $O(x^3e^{-3x})$, where $x=2^{n+1}\pi$. This establishes the previously conditional rational prefactor law and its exponential refinement, including $\alpha_{n+1}/\alpha_n^2\to1/2$ from below. The expansion also identifies a polynomial-factor discrepancy in the remainder printed in Brent's arXiv revision 3 and proves the corresponding numerator-channel asymptotic. Numerical regressions at two working precisions corroborate the analytic results. The fitted weight requires the unknown target and is not an implementable acceleration method.
+\end{abstract}
+\section{AGM indexing and the diagnostic coefficient}
+Start with $a_0=1$, $b_0=1/\sqrt2$, $t_0=1/4$, and $p_0=1$, and use
+\[
+\begin{aligned}
+a_{n+1}&=(a_n+b_n)/2,&b_{n+1}&=\sqrt{a_nb_n},\\
+t_{n+1}&=t_n-p_n(a_n-a_{n+1})^2,&p_{n+1}&=2p_n.
+\end{aligned}
+\]
+Throughout, the lower approximant and signed error are
+\[
+\pi_n=\frac{(a_n+b_n)^2}{4t_n}=\frac{a_{n+1}^2}{t_n},\qquad
+\varepsilon_n=\pi_n-\pi<0.
+\]
+The index is that of $a_n,b_n,t_n$, not $a_{n+1}$. Define
+\[
+\alpha_n=-\frac{\pi_{n+1}-\pi}{\pi_{n+1}-\pi_n}
+=-\frac{\varepsilon_{n+1}}{\varepsilon_{n+1}-\varepsilon_n}.
+\]
+Thus $\pi=\pi_{n+1}+\alpha_n(\pi_{n+1}-\pi_n)$ holds by definition. Evaluation of $\alpha_n$ requires $\pi$; it is a retrospective diagnostic, not a computable error-correction rule.
+\section{Exact theta quotient and error expansion}
+Set $x=x_n=2^{n+1}\pi$, $z=e^{-x}$, and $a_\infty=\operatorname{AGM}(1,1/\sqrt2)$. Use the nome convention
+\[
+\theta_3(u)=1+2\sum_{k\ge1}u^{k^2},\qquad
+\theta_2(u)=2u^{1/4}\sum_{k\ge0}u^{k(k+1)},\quad 0<u<1.
+\]
+Brent's theta parameterization and denominator-tail identity (arXiv revision 3, Section 4, equations (13), (16)--(18), and (20))~\cite{brentv3} give $t_\infty=a_\infty^2/\pi$ and
+\[
+\frac{a_{n+1}^2}{a_\infty^2}=\theta_3^4(z),\qquad
+\frac{t_n}{t_\infty}=1+\frac{x}{2}\sum_{j=0}^{\infty}2^j\theta_2^4(z^{2^j}).
+\]
+Consequently,
+\begin{equation}\label{eq:quotient}
+\frac{\pi_n}{\pi}=\frac{\theta_3^4(z)}{1+\frac{x}{2}\sum_{j=0}^{\infty}2^j\theta_2^4(z^{2^j})}.
+\end{equation}
+Here $t_n$ is Brent's $s_n$; the factor $x/2=2^n\pi$ follows from the tail beginning at index $n$.
+\begin{theorem}[Second exponential order]\label{thm:error}
+As $n\to\infty$, the signed error satisfies
+\begin{equation}\label{eq:error}
+\begin{aligned}
+\varepsilon_n={}&-8\pi(x-1)e^{-x}\\
+&+8\pi(2x-1)(4x-3)e^{-2x}+O(x^3e^{-3x}).
+\end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For any fixed $0<z_0<1$, the defining series give, uniformly for $0<z\le z_0$,
+\[
+\theta_3(z)=1+2z+O(z^4),\qquad
+\theta_2(z)=2z^{1/4}(1+z^2+O(z^6)).
+\]
+In particular $\theta_3^4(z)=1+8z+24z^2+O(z^3)$ and $\theta_2^4(u)=16u+O(u^3)$ uniformly on $0<u\le z_0$. The latter also implies $\theta_2^4(u)\le C u$ there for some constant $C$. For the terms with $j\ge2$,
+\[
+\sum_{j\ge2}2^j z^{2^j}\le z^4\sum_{j\ge2}2^j z_0^{2^j-4}=O(z^4),
+\]
+where the series of constants converges. Separating $j=0,1$ in~\eqref{eq:quotient}, its denominator is therefore
+\[
+D=1+8xz+16xz^2+O(xz^3).
+\]
+Since $xz\to0$, write $v=D-1$ and use the exact identity $(1+v)^{-1}=1-v+v^2-v^3/(1+v)$. For all sufficiently large $n$, $|v|\le1/2$, giving
+\[
+D^{-1}=1-8xz+(64x^2-16x)z^2+O(x^3z^3).
+\]
+Multiplication by the numerator yields $\pi_n/\pi-1=(8-8x)z+(64x^2-80x+24)z^2+O(x^3z^3)$. Factoring the second coefficient proves~\eqref{eq:error}. All remainder constants are independent of $n$ for sufficiently large $n$.
+\end{proof}
+\subsection{A version-specific remainder discrepancy}
+The paragraph following equation (21) of Brent's arXiv:1802.07558v3, dated July 1, 2021, prints the leading error with remainder order $O(2^n e^{-\pi 2^{n+2}})=O(xe^{-2x})$. The leading term agrees with Theorem~\ref{thm:error}; the sign convention on the printed remainder is informal, as Brent explains. However,
+\[
+\lim_{n\to\infty}\frac{\pi-\pi_n-8\pi(x-1)e^{-x}}{x^2e^{-2x}}=-64\pi\ne0.
+\]
+Thus the remainder after the leading term has order $\Theta(x^2e^{-2x})$ in magnitude, not $O(xe^{-2x})$. This concerns the polynomial factor in that specific printed asymptotic, not Brent's leading term, lower-bound inequality or AGM algorithm. The publisher's edition and any separate errata are not assessed here.
+\section{Coefficient law and sharpened correction}
+\begin{lemma}\label{lem:ratios}
+Writing $r_n=\varepsilon_{n+1}/\varepsilon_n$, wherever the displayed denominators are nonzero,
+\[
+\alpha_n=\frac{r_n}{1-r_n},\qquad
+\frac{\alpha_{n+1}}{\alpha_n^2}=
+\frac{\varepsilon_{n+2}\varepsilon_n^2}{\varepsilon_{n+1}^3}
+\frac{(1-r_n)^2}{1-r_{n+1}}.
+\]
+\end{lemma}
+\begin{proof}Both identities follow by substitution and cancellation.\end{proof}
+\begin{theorem}[Refined diagnostic law]\label{thm:ratio}
+For $x=x_n$, define
+\[
+R(x)=\frac{(4x-1)(x-1)^2}{(2x-1)^3},\qquad
+F(x)=-\frac{4(4x-1)(x-1)}{2x-1}.
+\]
+Then, as $n\to\infty$,
+\begin{equation}\label{eq:ratio}
+\frac{\alpha_{n+1}}{\alpha_n^2}=R(x)+F(x)e^{-x}+O(x^2e^{-2x}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $B(x)=-8\pi(x-1)$, $C(x)=8\pi(2x-1)(4x-3)$, and
+\[
+u(x)=\frac{C(x)}{B(x)},\qquad d(x)=\frac{B(2x)}{B(x)}=\frac{2x-1}{x-1}.
+\]
+Theorem~\ref{thm:error} gives
+\[
+\varepsilon_n=B(x)z[1+u(x)z+O(x^2z^2)].
+\]
+Since $u(x)=O(x)$ and $d(x)=O(1)$, applying this expansion at $x$, $2x$, and $4x$ gives
+\[
+\begin{aligned}
+\varepsilon_{n+1}&=B(2x)z^2[1+O(xz^2)],\\
+\varepsilon_{n+2}&=B(4x)z^4[1+O(xz^4)],\\
+r_n&=d(x)z[1+O(xz)],\qquad r_{n+1}=O(z^2).
+\end{aligned}
+\]
+These imply nonzero denominators in Lemma~\ref{lem:ratios} for sufficiently large $n$. The exponential factors cancel exactly in its first quotient, leaving
+\[
+\frac{\varepsilon_{n+2}\varepsilon_n^2}{\varepsilon_{n+1}^3}
+=R(x)[1+2u(x)z+O(x^2z^2)].
+\]
+The second quotient is $1-2d(x)z+O(xz^2)$. Multiplying, using boundedness of $R$, yields the correction $R(x)[2u(x)-2d(x)]z$. Direct algebra gives $R(x)[2u(x)-2d(x)]=F(x)$, as required.
+\end{proof}
+\begin{corollary}[Rational law and prefactor limit]\label{cor:sharp}
+The rational model has error $O(xe^{-x})$, and
+\[
+\frac{\alpha_{n+1}}{\alpha_n^2}=\frac12-\frac{3}{8x}-\frac{3}{16x^2}-\frac{1}{16x^3}+O(x^{-4}).
+\]
+In particular the ratio tends to $1/2$ from below eventually. Writing $A_n=\varepsilon_n e^{x_n}$ also gives
+\[
+\frac{A_{n+1}}{A_n}=2+\frac1{x-1}+O(xe^{-x}).
+\]
+\end{corollary}
+\begin{proof}
+The claims follow from expansion of $R(x)$ in $1/x$, $F(x)=O(x)$, and the relative error formula in the proof of Theorem~\ref{thm:ratio}. The exponential error is smaller than any inverse power of $x$. In the last ratio the leading factor is $d(x)$ and the relative correction is $O(xe^{-x})$.
+\end{proof}
+The rational expression is an asymptotic model, not an exact identity at a finite index. No explicit numerical remainder constant or all-index interval enclosure is claimed.
+\section{Numerator channel}
+Set $q_n=(a_n+b_n)^2$ and
+\[
+\beta_n=-\frac{q_{n+1}-4\pi t_{n+1}}{q_{n+1}-q_n}.
+\]
+\begin{theorem}[Numerator-channel law]\label{thm:beta}
+As $n\to\infty$,
+\[
+\beta_n=-(2x-1)e^{-x}[1+O(e^{-x})],
+\]
+\[
+\frac{\beta_{n+1}}{\beta_n^2}=-\frac{4x-1}{(2x-1)^2}[1+O(e^{-x})]\sim-\frac1x.
+\]
+\end{theorem}
+\begin{proof}
+Let $N(z)=\theta_3^4(z)$. Then $q_n=4a_\infty^2N(z)$ and $q_{n+1}=4a_\infty^2N(z^2)$. At the next index, $t_{n+1}/t_\infty=1+16xz^2+O(xz^4)$. Hence
+\[
+\begin{aligned}
+\frac{q_{n+1}-4\pi t_{n+1}}{4a_\infty^2}&=-8(2x-1)z^2+O(xz^4),\\
+\frac{q_{n+1}-q_n}{4a_\infty^2}&=-8z+O(z^2).
+\end{aligned}
+\]
+Division gives the first assertion, including the minus sign. Replacing $(x,z)$ by $(2x,z^2)$ and dividing by $\beta_n^2$ gives the second. The denominators are nonzero for all sufficiently large $n$.
+\end{proof}
+\section{Numerical verification and scope}
+Tables~\ref{tab:alpha}--\ref{tab:ratios} preserve the original manuscript's reported values from 500-decimal-digit calculations. A separate v1.3 regression script, \texttt{scripts/verify\_agm\_v1\_3.py}, reconstructs nine AGM states ($n=0,\ldots,8$) at 2,000 and 3,000 decimal digits with \texttt{mpmath}; three exact algebraic identities are checked with \texttt{SymPy}. Nine numerical quantities for each of seven indices $n=0,\ldots,6$ are exported to \texttt{outputs/agm\_v1\_3\_checks.csv}. All 63 rounded strings agree at 50 significant digits across the two runs; the CSV was reproduced with matching file hash on the author's Windows system. The extra working precision accommodates cancellation in $\varepsilon_{n+2}$ and the scaled residuals. These are consistency checks, not interval certificates or proofs of asymptotic bounds.
+\begin{table}[ht]\centering\small
+\begin{tabular}{cl}\toprule $n$ & $\alpha_n$ \\\midrule
+0 & $4.476840443051657\times10^{-3}$\\
+1 & $7.278747106485182\times10^{-6}$\\
+2 & $2.482705775153228\times10^{-11}$\\
+3 & $2.988090953871379\times10^{-22}$\\
+4 & $4.397065311352923\times10^{-44}$\\
+5 & $9.594611535813435\times10^{-88}$\\
+6 & $4.585616315217315\times10^{-175}$\\\bottomrule
+\end{tabular}\caption{Reference-dependent fitted diagnostic weights (historical values).}\label{tab:alpha}\end{table}
+\begin{table}[ht]\centering\small
+\begin{tabular}{cll}\toprule $n$ & $\alpha_{n+1}/\alpha_n^2$ & $A_{n+1}/A_n$\\\midrule
+0 & $0.3631728700311416$ & $2.3866261558728965$\\
+1 & $0.4686104763344650$ & $2.0871750987545307$\\
+2 & $0.4847784478028806$ & $2.0414374856886031$\\
+3 & $0.4924649101466708$ & $2.0202981874959604$\\
+4 & $0.4962511920458477$ & $2.0100471245391349$\\
+5 & $0.4981302572056423$ & $2.0049984522335209$\\\bottomrule
+\end{tabular}\caption{Observed coefficient and prefactor ratios (historical values).}\label{tab:ratios}\end{table}
+For the refined model define the signed residual $H_n=\alpha_{n+1}/\alpha_n^2-R(x)-F(x)e^{-x}$. Table~\ref{tab:new} records selected values from the new CSV. The CSV also reports $(\varepsilon_n-Bz)/(Cz^2)-1$, $(\varepsilon_n-Bz-Cz^2)/(x^3z^3)$, and $H_n/(x^2z^2)$, so the normalization of each error is explicit. The old undocumented 6,000-digit fit is not used as evidence in this revision.
+\begin{table}[ht]\centering\small
+\begin{tabular}{cll}\toprule $n$ & $H_n$ & $x\beta_{n+1}/\beta_n^2$\\\midrule
+1 & $1.720081054917599\times10^{-7}$ & $-1.063029581987583$\\
+3 & $5.217949210591249\times10^{-39}$ & $-1.015121159164455$\\
+6 & $8.123501902387256\times10^{-343}$ & $-1.001868193879530$\\\bottomrule
+\end{tabular}\caption{Selected signed residuals and numerator-channel diagnostics from the v1.3 regression.}\label{tab:new}\end{table}
+The static Baker N-series uses fixed rational weights to remove powers of a resolution parameter. In contrast $\alpha_n$ and $\beta_n$ require the unknown target. Aitken's $\Delta^2$ extrapolation is a different, implementable three-point operation; no cost or speed superiority relative to the next AGM iterate is claimed.
+\section{Conclusion}
+The limit $\alpha_{n+1}/\alpha_n^2\to1/2$ follows from the classical AGM prefactor asymptotic. The exact theta quotient proves the second exponential coefficient and supplies the quantitative remainder needed for the refined diagnostic and numerator-channel laws. The previously conditional results in v1.2 are thereby unconditional asymptotic statements for the specified sequence. The remainder discrepancy is confined to the inspected arXiv revision; no historical priority or algorithmic acceleration claim is made. An explicit finite-index error enclosure is left open.
+\paragraph{Revision acknowledgment.} The December 2, 2026 Academia AI assessment supplied the theta-expansion proof route and independently reproduced the numerical observations. ChatGPT assisted with proof checking, regression development and manuscript preparation. These AI-assisted checks are not independent human peer review.
+\begin{thebibliography}{9}
+\bibitem{brentv3} R.~P.~Brent, ``The Borwein brothers, Pi and the AGM,'' arXiv:1802.07558v3, July 1, 2021, \url{https://arxiv.org/abs/1802.07558v3}. Published chapter: \emph{From Analysis to Visualization}, Springer Proceedings in Mathematics \& Statistics 313 (2020), 323--348, doi:10.1007/978-3-030-36568-4\_21.
+\bibitem{brent1976} R.~P.~Brent, ``Fast multiple-precision evaluation of elementary functions,'' \emph{J. ACM} 23 (1976), 242--251.
+\bibitem{borwein1987} J.~M.~Borwein and P.~B.~Borwein, \emph{Pi and the AGM}, Wiley, 1987.
+\bibitem{salamin1976} E.~Salamin, ``Computation of $\pi$ using arithmetic-geometric mean,'' \emph{Math. Comp.} 30 (1976), 565--570.
+\bibitem{aitken1926} A.~C.~Aitken, ``On Bernoulli's numerical solution of algebraic equations,'' \emph{Proc. Roy. Soc. Edinburgh} 46 (1926), 289--305.
+\end{thebibliography}
+\end{document}
