@@ -1,11 +1,7 @@
 # Paper files
 
-- `agm_prefactor_coefficient_law.tex` — final LaTeX source.
-- `agm_prefactor_coefficient_law.pdf` — compiled six-page preprint.
+Current candidate: agm_prefactor_v1_3.tex and agm_prefactor_v1_3.pdf.
 
-Compile from this directory with:
+Earlier manuscript files remain preserved.
 
-```bash
-pdflatex agm_prefactor_coefficient_law.tex
-pdflatex agm_prefactor_coefficient_law.tex
-```
+Compile the v1.3 source with three successful pdflatex passes.

@@ -70,6 +70,7 @@ A_n=\varepsilon_n e^{\pi 2^{n+1}},
 
 The computation reproduces the finite-index tables and checks implementation consistency. The limiting law is proved analytically in the paper from Brent's theta-function expansion; it is not inferred solely from decimal agreement.
 
-## Checksum manifest status (2026-10-24)
 
-`SHA256SUMS.txt` predates subsequent README and citation-metadata edits, and must not be treated as a verified manifest of the current repository checkout. The verification commands above refer to the currently checked-in scripts, not to the pending revised manuscripts. The existing manifest is preserved as an earlier snapshot; regenerate and validate a complete manifest against the exact release commit before declaring repository-wide SHA-256 verification successful. Do not replace manuscript PDFs, source files, or scientific output merely to make a checksum match.
+## Version 1.3
+
+Compile paper/agm_prefactor_v1_3.tex with three pdflatex passes. Run `python scripts/verify_agm_v1_3.py --out outputs/agm_v1_3_checks.csv`. The verifier compares 2000 and 3000 decimal digits and checks exact symbolic identities. Numerical agreement does not constitute interval certification. The release manifest records canonical Git payload bytes rather than platform-dependent working-copy line endings.

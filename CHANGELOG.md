@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3 candidate - 2026-12-03
+
+- Proved the second exponential AGM error term with a uniform asymptotic remainder.
+- Established the refined diagnostic and numerator-channel laws.
+- Resolved the remainder discrepancy in Brent arXiv v3.
+- Added exact symbolic checks and 2000/3000-digit precision-escalation evidence.
+- Preserved earlier manuscripts and DOI records.
+- Publication pending independent reassessment.
+
 ## GitHub v1.1 — 2026-10-24
 
 - Uploaded reviewed LaTeX and PDF manuscript files.

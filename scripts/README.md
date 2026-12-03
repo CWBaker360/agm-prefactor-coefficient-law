@@ -9,3 +9,9 @@ python scripts/verify_agm_coefficient_law.py --precision 500 --outdir outputs
 ```
 
 The default run also checks the rounded values printed in the paper and exits with a nonzero status if they disagree.
+
+## Version 1.3 verification
+
+Run: `python scripts/verify_agm_v1_3.py --out outputs/agm_v1_3_checks.csv`
+
+Requires mpmath and sympy. Numerical agreement is not an interval certificate.

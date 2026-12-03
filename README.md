@@ -11,13 +11,13 @@ This repository contains the paper, LaTeX source, and numerical verification scr
 > **A Prefactor Coefficient Law for the Gauss-Legendre AGM Algorithm**
 
 
-## Current reviewed manuscript — v1.2 (October 29, 2026)
+## Current manuscript candidate - v1.3 (December 3, 2026)
 
-- [Read v1.2 PDF](paper/agm_prefactor_v1_2.pdf)
-- [LaTeX source v1.2](paper/agm_prefactor_v1_2.tex)
+- [PDF](paper/agm_prefactor_v1_3.pdf)
+- [LaTeX source](paper/agm_prefactor_v1_3.tex)
+- [Numerical evidence](outputs/agm_v1_3_checks.csv)
 
-These files represent the latest reviewed revision in this repository. Earlier manuscript files and the existing Zenodo DOI remain historical citations; the repository update does not claim the old Zenodo deposit now contains v1.2. The finite-index remainder certificate remains open.
-
+Version 1.3 proves the second exponential coefficient, the refined diagnostic law and the numerator-channel asymptotic using exact theta-function identities. Independent reassessment is pending. Historical Zenodo deposits remain unchanged.
 
 ## Earlier manuscript files and DOI
 
@@ -83,7 +83,7 @@ python scripts/verify_agm_coefficient_law.py --precision 500 --outdir outputs
 
 The theorem concerns a fitted dynamic error coefficient for the lower Gauss-Legendre approximants. It does not assert a fixed recurrence of the form \(\varepsilon_{n+1}\sim C\varepsilon_n^2\) with nonzero constant \(C\).
 
-The companion statement about the numerator-surgery coefficients \(\beta_n\) is explicitly numerical; it is not promoted to a theorem in this paper.
+In earlier versions, the companion statement about the numerator-surgery coefficients \(\beta_n\) was numerical. Version 1.3 supplies its analytic proof.
 
 The verification script supports the reported computations. The proof of the main coefficient law is analytic and rests on the cited theta-function asymptotic.
 
